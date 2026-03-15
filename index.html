@@ -87,7 +87,7 @@
                     <div class="p-2 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg">
                         <i data-lucide="banknotes" class="w-5 h-5"></i>
                     </div>
-                    <h2 class="text-xl font-bold">🇺🇸 Dólar Oficial</h2>
+                    <h2 class="text-xl font-bold flex items-center gap-2"><img src="https://flagcdn.com/w40/us.png" alt="Bandera EEUU" class="w-6 h-4 shadow-sm rounded-sm"> Dólar Oficial</h2>
                 </div>
                 
                 <div class="flex justify-between items-end border-b border-gray-100 dark:border-gray-700 pb-3 mb-3">
@@ -114,7 +114,7 @@
                     <div class="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg">
                         <i data-lucide="badge-cent" class="w-5 h-5"></i>
                     </div>
-                    <h2 class="text-xl font-bold">🇨🇱 Peso Chileno</h2>
+                    <h2 class="text-xl font-bold flex items-center gap-2"><img src="https://flagcdn.com/w40/cl.png" alt="Bandera Chile" class="w-6 h-4 shadow-sm rounded-sm"> Peso Chileno</h2>
                 </div>
                 
                 <div class="flex justify-between items-end border-b border-gray-100 dark:border-gray-700 pb-3 mb-3">
@@ -155,9 +155,9 @@
                 <div class="w-full md:w-1/3">
                     <label for="calcCurrency" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Moneda</label>
                     <select id="calcCurrency" class="block w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white sm:text-lg transition-colors appearance-none cursor-pointer">
-                        <option value="usd">Dólar Oficial 🇺🇸</option>
-                        <option value="clp">Peso Chileno 🇨🇱</option>
-                        <option value="ars">Peso Argentino 🇦🇷</option>
+                        <option value="usd">Dólar Oficial</option>
+                        <option value="clp">Peso Chileno</option>
+                        <option value="ars">Peso Argentino</option>
                     </select>
                 </div>
 
@@ -180,19 +180,19 @@
                 <!-- Contenedor Para Resultado Simple (Hacia ARS) -->
                 <div id="singleResultContainer" class="flex justify-center items-baseline gap-2 relative z-10 transition-all duration-300">
                     <span class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight" id="calcResult">0.00</span>
-                    <span class="text-xl font-bold text-gray-500 dark:text-gray-400">🇦🇷 ARS</span>
+                    <span class="text-xl font-bold text-gray-500 dark:text-gray-400 flex items-center gap-2"><img src="https://flagcdn.com/w40/ar.png" alt="Bandera Argentina" class="w-6 h-4 shadow-sm rounded-sm"> ARS</span>
                 </div>
                 
                 <!-- Contenedor Para Resultado Dual (Desde ARS hacia USD y CLP) -->
                 <div id="dualResultContainer" class="hidden flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12 relative z-10 transition-all duration-300 mt-2">
                     <div class="flex flex-col items-center">
                         <span class="text-4xl font-black text-green-600 dark:text-green-400" id="calcResultUSD">0.00</span>
-                        <span class="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wide">🇺🇸 USD</span>
+                        <span class="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wide flex items-center gap-2 mt-1"><img src="https://flagcdn.com/w40/us.png" alt="Bandera EEUU" class="w-5 h-3 shadow-sm rounded-sm"> USD</span>
                     </div>
                     <div class="hidden sm:block w-px h-12 bg-gray-300 dark:bg-gray-700"></div>
                     <div class="flex flex-col items-center">
                         <span class="text-4xl font-black text-blue-600 dark:text-blue-400" id="calcResultCLP">0.00</span>
-                        <span class="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wide">🇨🇱 CLP</span>
+                        <span class="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wide flex items-center gap-2 mt-1"><img src="https://flagcdn.com/w40/cl.png" alt="Bandera Chile" class="w-5 h-3 shadow-sm rounded-sm"> CLP</span>
                     </div>
                 </div>
             </div>
