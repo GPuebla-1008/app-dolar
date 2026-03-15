@@ -42,6 +42,12 @@ const el = {
     calcType: document.getElementById('calcType'),
     calcResult: document.getElementById('calcResult'),
     
+    // Result containers
+    singleResultContainer: document.getElementById('singleResultContainer'),
+    dualResultContainer: document.getElementById('dualResultContainer'),
+    calcResultUSD: document.getElementById('calcResultUSD'),
+    calcResultCLP: document.getElementById('calcResultCLP'),
+    
     // Theme
     themeToggle: document.getElementById('themeToggle'),
     sunIcon: document.getElementById('sunIcon'),
@@ -133,21 +139,47 @@ const fetchRates = async () => {
 // Logica de la calculadora
 const calculateResult = () => {
     const amount = parseFloat(el.calcAmount.value) || 0;
-    const currency = el.calcCurrency.value; // 'usd' o 'clp'
+    const currency = el.calcCurrency.value; // 'usd', 'clp' o 'ars'
     const type = el.calcType.value; // 'compra' o 'venta'
 
-    // Multiplicamos la cantidad (Moneda Ex) por el valor de conversion (ARS)
-    // Ej: 100 USD * 1400 (Venta) = 140000 ARS
-    const conversionRate = rates[currency][type];
-    const result = amount * conversionRate;
-
-    // Actualizamos el DOM, formateando sin el signo de dolar inicial para este display custom
-    const formattedResult = new Intl.NumberFormat('es-AR', {
+    const formatter = new Intl.NumberFormat('es-AR', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    }).format(result);
-    
-    el.calcResult.textContent = formattedResult;
+    });
+
+    if (currency === 'ars') {
+        // Conversión INVERSA: Tengo ARS, quiero ver cuantos USD y CLP son.
+        // Se divide por la cotización (amount / rate)
+        const rateUSD = rates.usd[type];
+        const rateCLP = rates.clp[type];
+
+        const resultUSD = rateUSD > 0 ? amount / rateUSD : 0;
+        const resultCLP = rateCLP > 0 ? amount / rateCLP : 0;
+
+        el.calcResultUSD.textContent = formatter.format(resultUSD);
+        el.calcResultCLP.textContent = formatter.format(resultCLP);
+
+        // Mostrar Dual, ocultar Simple
+        el.singleResultContainer.classList.add('hidden');
+        el.singleResultContainer.classList.remove('flex');
+        
+        el.dualResultContainer.classList.remove('hidden');
+        el.dualResultContainer.classList.add('flex');
+    } else {
+        // Conversión NORMAL: Tengo Moneda Extranjera, quiero ver cuantos ARS son.
+        // Se multiplica por la cotización (amount * rate)
+        const conversionRate = rates[currency][type];
+        const result = amount * conversionRate;
+        
+        el.calcResult.textContent = formatter.format(result);
+
+        // Mostrar Simple, ocultar Dual
+        el.dualResultContainer.classList.add('hidden');
+        el.dualResultContainer.classList.remove('flex');
+
+        el.singleResultContainer.classList.remove('hidden');
+        el.singleResultContainer.classList.add('flex');
+    }
 };
 
 // Event Listeners para la calculadora
